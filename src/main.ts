@@ -9,18 +9,18 @@ const messages: Anthropic.MessageParam[] = [];
 const rl = readline.createInterface({ input: stdin, output: stdout });
 //init of client
 const client = new Anthropic({
-  baseURL: "http://localhost:11434",
+  baseURL: "http://localhost:11435",
   apiKey: "ollama",
 });
 
 const callToLlm = async (
   line: string,
-  model: "llama3.2:1b" | "qwen3:1.7b" = "qwen3:1.7b",
+  model: "qwen3:4b"|"llama3.2:1b" | "qwen3:1.7b" = "qwen3:4b",
 ) => {
   const callObj:CreateCall={
     client,
     model,
-    max_tokens:1024,
+    max_tokens:4096,
       tools:[readFileTool],
       messages
   }
